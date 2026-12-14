@@ -1,0 +1,20 @@
+{
+  "name": "mockforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MockForge — Simulated REST API platform for frontend-first development",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix dashboard install && npm --prefix demo-app install",
+    "dev": "concurrently -n API,DASHBOARD,DEMO -c cyan,magenta,green \"npm --prefix backend run dev\" \"npm --prefix dashboard run dev\" \"npm --prefix demo-app run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:dashboard": "npm --prefix dashboard run dev",
+    "dev:demo": "npm --prefix demo-app run dev",
+    "test": "npm --prefix backend test && npm --prefix dashboard test",
+    "test:backend": "npm --prefix backend test",
+    "test:dashboard": "npm --prefix dashboard test",
+    "build": "npm --prefix dashboard run build && npm --prefix demo-app run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
